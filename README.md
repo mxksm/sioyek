@@ -12,8 +12,12 @@ features and instructions for building directly from source.
 - [keys_user.config](keys_user.config): keyboard shortcuts.
 - [prefs_user.config](prefs_user.config): colors, startup commands, pen settings,
   laser duration, and search preferences.
-- [commands/](commands/): file-navigation scripts and a theme-switch compatibility helper.
+- [commands/](commands/): Typst reverse-search bridge and Tinymist installer.
 - [sioyek-app-revision](sioyek-app-revision): the app commit used by the build launcher.
+
+The app bundles the default `keys.config` and `prefs.config`. Put custom bindings
+in `keys_user.config` and preferences in `prefs_user.config` or `prefs_local.config`;
+copies of the default files in this directory are not loaded by the Mac app.
 
 Keep machine-specific settings in **`prefs_local.config`**, beside
 `prefs_user.config`. It is loaded last and ignored by Git, so pulls do not replace
@@ -94,8 +98,7 @@ in the picker automatically the next time it opens. Keep the palette's complete
 set of color settings so switching from another theme gives consistent results.
 Set `# name: My Theme` and `# description: Dark · muted colors` at the top of a
 palette to choose its picker label and description. Themes are sorted by their
-display names. Editing the active palette reloads it immediately. The shell helper
-`commands/theme_switch.sh <name>` updates the same local state for scripts.
+display names. Editing the active palette reloads it immediately.
 
 ## Installation
 
@@ -415,8 +418,6 @@ Collapsing a split keeps the focused PDF and remembers the companion's reading
 position and zoom while its tab remains open. Reopening also restores the divider
 proportion, even after resizing the window; each orientation remembers its own
 proportion. Startup restores the saved tabs and split layout.
-
-Custom script paths use `$CONFIG_DIR`, falling back to `$HOME/.config`.
 
 ## Named workspaces
 
