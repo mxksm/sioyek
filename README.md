@@ -332,6 +332,10 @@ Discarding restores an existing note’s previous text or removes an unfinished 
 Selected text notes can be moved on the PDF: click a note once to select it
 (yellow), then left-drag it to its new position. Its text, size and formatting
 are preserved, and the position is saved. Double-click still opens the editor.
+**Cmd+Plus** (or **Cmd+=**) and **Cmd+Minus** scale a selected note by 10%,
+changing its actual font size and box dimensions together around the top-left
+corner. They also work while editing: `:wq` saves the new size and `:q` restores
+the original. Scaling a selected note outside the editor saves immediately.
 
 The active split pane's page badge uses the theme's selection color. If the
 status badge is hidden, a small ACTIVE badge still identifies the focused pane.
@@ -417,7 +421,9 @@ large images from fullscreen/zooming to be released after a short grace period.
 - Ctrl+H / Ctrl+L: focus the left / right pane; Cmd+Option+W switches sides.
 - Cmd+Ctrl+H or Cmd+Ctrl+L: swap the panes, including their reading positions and
   zoom levels. Focus follows the same PDF. Works with either split orientation.
-- Drag the divider to resize the panes. The active page badge marks the focused
+- Drag the divider to resize the panes; both PDFs automatically fit their new
+  widths without changing their vertical reading positions. Keyboard divider
+  movement does the same. The active page badge marks the focused
   pane (or an ACTIVE badge when the status bar is hidden).
 - Ctrl+Shift+H / Ctrl+Shift+L: move the divider left / right by 5% per press.
   For stacked panes use Ctrl+Shift+K / Ctrl+Shift+J to move it up / down.
