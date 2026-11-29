@@ -232,8 +232,11 @@ closes the picker. The selected command's description appears below the list.
 
 Inside `:`, **Tab** switches to shortcut search. Press actual keys: **Space**
 shows bindings containing Space, and adding `f` narrows them to matching file
-shortcuts. Partial sequences and modifier combinations work too. Use **↑/↓**
-to select, **Enter** to run, and **Backspace** to remove the last recorded key.
+shortcuts. Pressing **Cmd**, **Ctrl**, **Alt**, or **Shift** alone immediately
+filters matching shortcuts; adding modifiers narrows the filter. It stays visible
+after release, so you can browse without holding the keys. Use **↑/↓** to select,
+**Enter** to run, and **Backspace** to clear that modifier filter or remove the
+last recorded key. Pressing a non-modifier key records the actual chord.
 **Tab** or **Esc** returns to name search; both search queries are remembered
 while the picker stays open.
 
