@@ -419,8 +419,9 @@ large images from fullscreen/zooming to be released after a short grace period.
   including navigation macros. Tab selection, annotations and mouse-wheel
   scrolling stay independent. Closing the split disables linking.
 - Ctrl+H / Ctrl+L: focus the left / right pane; Cmd+Option+W switches sides.
-- Cmd+Ctrl+H or Cmd+Ctrl+L: swap the panes, including their reading positions and
-  zoom levels. Focus follows the same PDF. Works with either split orientation.
+- Cmd+Ctrl+H or Cmd+Ctrl+L: swap the panes, keeping their vertical reading positions
+  and fitting each PDF to its new pane width. Focus follows the same PDF. Works
+  with either split orientation.
 - Drag the divider to resize the panes; both PDFs automatically fit their new
   widths without changing their vertical reading positions. Keyboard divider
   movement does the same. The active page badge marks the focused
