@@ -404,6 +404,10 @@ large images from fullscreen/zooming to be released after a short grace period.
   zoom levels. Focus follows the same PDF. Works with either split orientation.
 - Drag the divider to resize the panes. The active page badge marks the focused
   pane (or an ACTIVE badge when the status bar is hidden).
+- Ctrl+Shift+H / Ctrl+Shift+L: move the divider left / right by 5% per press.
+  For stacked panes use Ctrl+Shift+K / Ctrl+Shift+J to move it up / down.
+  Ctrl+= centers the divider in either layout. Numeric counts work too.
+  These commands are also searchable in `:` as "split divider".
 - Ctrl+T: open a separate window; Ctrl+W: close the entire window.
 - `st` / `sb`: cycle tab bar / status badge visibility.
 
