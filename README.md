@@ -329,6 +329,10 @@ saves. Drag anywhere on the panel outside its text fields to move the editor. Es
 it never closes a note. Use `:wq` to save and close or `:q` to discard and close.
 Discarding restores an existing note’s previous text or removes an unfinished new note.
 
+Selected text notes can be moved on the PDF: click a note once to select it
+(yellow), then left-drag it to its new position. Its text, size and formatting
+are preserved, and the position is saved. Double-click still opens the editor.
+
 The active split pane's page badge uses the theme's selection color. If the
 status badge is hidden, a small ACTIVE badge still identifies the focused pane.
 ### Saved locations
@@ -346,8 +350,9 @@ A narrow numbered sidebar appears at the left edge after the first save. Click
 another number to jump there, or hover to see its file, page and text excerpt.
 It overlays the edge without changing PDF size or zoom.
 
-- **Ctrl+A** (`toggle_recent_history`): alternate between the last two visited
-  saved locations, including nonadjacent stops chosen from the sidebar or picker.
+- **Ctrl+A** (`toggle_recent_history`): return to the newest saved location after moving
+  away. Press again without moving to go to the second-newest save; subsequent
+  presses alternate between those two. Unavailable PDFs are skipped.
 - **Space H H** (`toggle_navigation_sidebar`): cycle visible → hidden → automatic.
   Automatic mode reveals the rail when saving or visiting stops, then fades;
   hovering keeps it visible. `navigation_sidebar_visibility` sets the default
@@ -358,11 +363,15 @@ It overlays the edge without changing PDF size or zoom.
   reading view unchanged; Enter jumps and Escape dismisses it. **Cmd+Backspace**
   deletes the selected stop, including in filtered results, without moving the PDF.
 
-Each split pane has its own list, limited to 15 stops (oldest removed first).
-Named workspaces save both lists, the comparison pair, the selected stops, and
+Each split pane has its own list. Set `navigation_history_size` in
+`prefs_local.config` to choose its limit: **5 by default**, up to **15**;
+**0 clears and disables saved history**. Reducing the limit keeps the newest
+stops (oldest removed first). The limit also applies when restoring a session
+or workspace.
+Named workspaces save both lists, the selected stops, and
 each sidebar's visibility. Text excerpts are captured when saving; page images
-are loaded only when expanding. Existing saved workspace history is retained
-as fixed locations; no further entries are added automatically.
+are loaded only when expanding. Restored stops remain fixed locations within
+the configured limit; no further entries are added automatically.
 
 PDF recompiles also follow the text passage you were reading, retaining its vertical
 screen position, zoom and horizontal pan. Each split pane tracks its own passage.
