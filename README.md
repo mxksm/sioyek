@@ -307,7 +307,8 @@ in the background, use a session cache, and refresh on opening and every 30
 seconds while the picker is visible. Hidden folders and symlinks are skipped.
 Scanning leaves recents untouched; Enter opens the selected PDF.
 
-Content search matches a case-insensitive phrase with normalized whitespace.
+Content search matches a case-insensitive phrase with normalized whitespace. Leading and trailing spaces are meaningful: ` he `
+requires spaces around `he`, so it does not match inside `the`.
 It extracts text in the background and caches it on disk, refreshing changed PDFs.
 Results arrive progressively, one per PDF, up to 2,000 PDFs per query.
 Unreadable or encrypted PDFs are skipped; scanned images require an OCR text layer.
