@@ -242,7 +242,7 @@ the selected command; `yy` copies its name. Escape returns to normal mode, then
 closes the picker. The selected command's description appears below the list.
 `?` is intentionally unbound.
 
-Inside `:`, **Tab** switches to shortcut search. Press actual keys: **Space**
+Inside `:`, **Tab** switches between **Search commands** and **Search shortcuts**. Press actual keys: **Space**
 shows bindings containing Space, and adding `f` narrows them to matching file
 shortcuts. Pressing **Cmd**, **Ctrl**, **Alt**, or **Shift** alone immediately
 filters matching shortcuts; adding modifiers narrows the filter. It stays visible
@@ -261,9 +261,10 @@ currently shown. These folders do not need to be added to the library.
 
 - Space F L: search library PDF filenames and titles, including files never opened before.
 - Space F W: search text across every page of library PDFs.
-- Tab switches either library picker between filenames/titles and an exact phrase
-  in PDF contents, keeping your query and Vim mode. Press i to type; spaces belong
-  to the phrase. Matching ignores case and normalizes spaces and line breaks.
+- Both library pickers start in **Fuzzy matching**. Tab switches to **Exact matching**
+  and back, keeping your query, Vim mode, and search scope. Fuzzy matching accepts
+  words in any order and small typos; exact matching preserves the phrase and its
+  surrounding spaces. Press i to type.
 - Space F F: search recent documents.
 - Space F D: browse and search the current PDF's directory.
 - Press each key in sequence. These replace the old Shift+O, Cmd+Shift+O,
@@ -307,7 +308,7 @@ in the background, use a session cache, and refresh on opening and every 30
 seconds while the picker is visible. Hidden folders and symlinks are skipped.
 Scanning leaves recents untouched; Enter opens the selected PDF.
 
-Content search matches a case-insensitive phrase with normalized whitespace. Leading and trailing spaces are meaningful: ` he `
+Exact content search matches a case-insensitive phrase with normalized whitespace. Leading and trailing spaces are meaningful: ` he `
 requires spaces around `he`, so it does not match inside `the`.
 It extracts text in the background and caches it on disk, refreshing changed PDFs.
 Results arrive progressively, one per PDF, up to 2,000 PDFs per query.
