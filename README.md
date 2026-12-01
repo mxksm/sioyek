@@ -261,6 +261,9 @@ currently shown. These folders do not need to be added to the library.
 
 - Space F L: search library PDF filenames and titles, including files never opened before.
 - Space F W: search text across every page of library PDFs.
+- Tab switches either library picker between filenames/titles and an exact phrase
+  in PDF contents, keeping your query and Vim mode. Press i to type; spaces belong
+  to the phrase. Matching ignores case and normalizes spaces and line breaks.
 - Space F F: search recent documents.
 - Space F D: browse and search the current PDF's directory.
 - Press each key in sequence. These replace the old Shift+O, Cmd+Shift+O,
