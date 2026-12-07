@@ -441,9 +441,9 @@ large images from fullscreen/zooming to be released after a short grace period.
 - Cmd+Ctrl+H or Cmd+Ctrl+L: swap the panes, keeping their vertical reading positions
   and fitting each PDF to its new pane width. Focus follows the same PDF. Works
   with either split orientation.
-- Drag the divider to resize the panes; both PDFs automatically fit their new
-  widths without changing their vertical reading positions. Keyboard divider
-  movement does the same. The active page badge marks the focused
+- Drag the divider to resize the panes; each PDF scales with its pane width,
+  preserving its zoom relative to fit-width, horizontal pan, and reading position.
+  Keyboard divider movement does the same. The active page badge marks the focused
   pane (or an ACTIVE badge when the status bar is hidden).
 - Ctrl+Shift+H / Ctrl+Shift+L: move the divider left / right by 5% per press.
   For stacked panes use Ctrl+Shift+K / Ctrl+Shift+J to move it up / down.
