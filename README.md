@@ -396,10 +396,9 @@ each sidebar's visibility. Text excerpts are captured when saving; page images
 are loaded only when expanding. Restored stops remain fixed locations within
 the configured limit; no further entries are added automatically.
 
-PDF recompiles also follow the text passage you were reading, retaining its vertical
-screen position, zoom and horizontal pan. Each split pane tracks its own passage.
-If the text is removed or unavailable (for example in scans), the existing page and
-position are retained instead. Navigation cancels a pending passage lookup.
+When a PDF recompiles, each pane keeps its page, position within the page, and zoom.
+To follow a passage when edits move the text, set `follow_text_on_reload 1` in
+your preferences. If Sioyek cannot locate the passage, it keeps the page position.
 
 PDF recompiles preserve drawings and their undo history at their page positions.
 
