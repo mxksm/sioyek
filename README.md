@@ -206,7 +206,8 @@ status_bar_show_chapter 1
 ## Annotation shortcuts
 
 - `c`: toggle the pen; the filled cursor shows its color.
-- Cmd+R / Cmd+G / Cmd+B: select red / green / blue ink. Option+W changes pen width.
+- Cmd+R / Cmd+G / Cmd+B: select red / green / blue ink. Option+C changes pen width.
+- Set `default_freehand_thickness 2.5` in `prefs_local.config` to override the shared pen width of 4. Values range from 0.1 to 100.
 - Hold the right mouse button while drawing to erase; release to return to the pen.
 - Shift+C: toggle circular eraser (removes only touched portions of strokes); Escape exits.
 - Shift+P: rectangle eraser.
