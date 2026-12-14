@@ -43,7 +43,7 @@ before opening Sioyek with this configuration.
 - **Favorite themes** — Option+1–5, Option+8–9, and Option+0 keep their original
   themes. The picker shows assigned shortcuts and the current theme.
   Slots 6 and 7 are available for personal favorites.
-- **File Navigation** — Open the previous PDF with Shift+D or the next with Shift+L, sorted alphanumerically within the current directory. Navigation wraps at the ends and stays in the focused split pane, even when the destination PDF is already open in the other pane.
+- **File Navigation** — Open the previous PDF with Shift+D or the next with Shift+L, sorted alphanumerically within the current directory. Navigation wraps at the ends and stays in the focused split pane, even when the destination PDF is already open in the other pane. Shift+L/D reuse the current tab for new files. Cmd+Shift+L/D keep it open and add a tab. Both shortcuts reuse existing tabs.
 - **Current Folder** — Browse the current PDF's directory with Space F D.
 
 > Keep this configuration at `$CONFIG_DIR/sioyek`, or `~/.config/sioyek` when `$CONFIG_DIR` is unset.
@@ -417,6 +417,7 @@ large images from fullscreen/zooming to be released after a short grace period.
 ## Tabs and split view
 
 - Cmd+T: open the persistent blank canvas; Cmd+W or `Space x`: close the current tab (the last tab returns to the canvas).
+- Cmd+Shift+W closes the current tab and selects its left neighbor. Closing the first tab selects its right neighbor.
 - Cmd+Shift+T or `u`: reopen the last closed tab with its reading position. Repeat to restore earlier closed tabs.
 - Cmd+1–8: select a numbered tab in the focused pane. Cmd+9 selects the last tab.
 - Shift+E / Shift+R: select the tab to the left / right, wrapping at either end.
