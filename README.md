@@ -127,7 +127,7 @@ Press `t` for the wide floating table of contents. Use `j`/`k` or `gg`/`G`
 to select sections, `i` to search, and Enter to jump. Esc returns to normal mode
 or closes the panel; left/right arrows collapse/expand chapters in normal mode.
 
-Press `p`, type a page number, then Enter to jump to that page (for example, `p12` then Enter).
+Press `gp`, type a page number, then Enter to jump to that page (for example, `gp12` then Enter).
 
 ## Floating menus and compact status
 
@@ -152,7 +152,7 @@ to the next or previous match from the current reading position.
 reference in a floating PDF preview. Type its number; with ten or more visible
 links, confirm with Enter. **Esc** closes the preview without moving the main
 view. While the preview is open, normal movement, page jumps (`d`/`l`, `gg`/`G`,
-`p`), zoom (`K`/`J`) and fitting (`zz`, `=`) control the preview. The PDF behind
+`gp`), zoom (`K`/`J`) and fitting (`zz`, `=`) control the preview. The PDF behind
 it and the other split pane stay in place. External web links still use `f`.
 
 **Space /** searches only the current text selection. Without a selection, drag
@@ -213,7 +213,8 @@ status_bar_show_chapter 1
 - Shift+P: rectangle eraser.
 - Option+V: lasso ink. Draw around strokes, drag inside the selection to move, or
   drag a corner to scale. Escape cancels an active drag or exits the lasso.
-  In lasso mode, `y` copies, `d` cuts, and `p` pastes at the center of the pane;
+  In lasso mode, `y` copies and `d` cuts. Even after leaving the lasso,
+  `p` pastes the last copied or cut drawing at the center of the pane;
   the pasted group stays selected for moving/scaling. Press `c` to return to the pen.
   Named registers work with `"ay`, `"ad`, and `"ap` (letters a–z), shared across
   PDFs and windows until the app quits. The ink clipboard uses at most 32 MiB.
@@ -222,7 +223,7 @@ status_bar_show_chapter 1
 - Shift+V: toggle a glowing red laser trail. Hold the left mouse button to draw;
   release to fade from the beginning. Escape clears it.
   Laser marks are temporary and never saved.
-- Cmd+Z / Ctrl+Z: undo drawing or erasing; Cmd+Shift+Z: redo. Each brush eraser drag (including right-click erasing) is one step; rectangle erasing and clearing drawings are undoable too.
+- `u` / Cmd+Z / Ctrl+Z: undo drawing or erasing; Cmd+Shift+Z: redo. Each brush eraser drag (including right-click erasing) is one step; rectangle erasing and clearing drawings are undoable too.
 - Shift+A: create a text box; `w`, then `a`: delete a visible annotation.
 
 Set the laser's lifetime after release in `prefs_user.config`:
@@ -418,7 +419,7 @@ large images from fullscreen/zooming to be released after a short grace period.
 
 - Cmd+T: open the persistent blank canvas; Cmd+W or `Space x`: close the current tab (the last tab returns to the canvas).
 - Cmd+Shift+W closes the current tab and selects its left neighbor. Closing the first tab selects its right neighbor.
-- Cmd+Shift+T or `u`: reopen the last closed tab with its reading position. Repeat to restore earlier closed tabs.
+- Cmd+Shift+T: reopen the last closed tab with its reading position. Repeat to restore earlier closed tabs.
 - Cmd+1–8: select a numbered tab in the focused pane. Cmd+9 selects the last tab.
 - Shift+E / Shift+R: select the tab to the left / right, wrapping at either end.
 - Option+R / Option+Shift+R: rotate clockwise / counterclockwise.
