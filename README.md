@@ -409,9 +409,10 @@ your preferences. If Sioyek cannot locate the passage, it keeps the page positio
 
 PDF recompiles preserve drawings and their undo history at their page positions.
 
-When a local LaTeX or Typst PDF reloads, thin bars in the margin mark rows that
-changed on pages visible before and after the reload. The bars disappear after
-four seconds. Text that moved during reflow can also be marked. Set
+When a local LaTeX or Typst PDF reloads, thin margin bars mark edits for four
+seconds. A deletion marks the line where the remaining text joins. Sioyek
+compares text and embedded images across page breaks, ignoring line wrapping
+and spacing. Formatting and vector-only changes may go unmarked. Set
 `show_reload_changes 0` in `prefs_local.config` to disable the comparison.
 
 Regular PDF search highlights all visible matches (`should_highlight_unselected_search 1`
@@ -476,10 +477,10 @@ proportion. Startup restores the saved tabs and split layout.
 - **Cmd+Shift+P** (`open_workspace`): search saved workspaces and press Enter to
   restore one in the current window. Other windows stay as they are.
 
-As you move through the list, thumbnails show the saved pages in their split
-layout. The line above a pane marks keyboard focus and the tick beside each
-page shows its reading position. To keep the list alone, set
-`show_workspace_previews 0` in `prefs_local.config`.
+The picker opens as a list by default. Set `show_workspace_previews 1` in
+`prefs_local.config` to preview the saved pages in their split layout. The
+line above a pane marks keyboard focus and the tick beside each page shows
+its reading position.
 
 Workspaces save tab order, the selected PDF in each pane, each tab's zoom and
 position, split orientation and proportions, and keyboard focus. They can include the hidden scratch
