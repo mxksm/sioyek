@@ -160,6 +160,11 @@ a rectangle around the area to search, then type the query. `n` / `Shift+n` stay
 within that area, including when restoring the query after Esc. Plain **/**
 always starts a whole-document search.
 
+**`]s`** and **`[s`** jump to the next and previous section in the PDF outline,
+including subsections. **`]a`** and **`[a`** visit highlights, notes and bookmarks
+in reading order. A count skips ahead or back by that many locations. For example,
+`3]s` moves forward three sections. The definition portal now uses `]d`.
+
 The tabs use the same theme colors in a centered floating strip, with square
 edges and space around it. It fits the tab labels and scrolls horizontally when
 needed; `st` cycles its visibility mode.
@@ -404,6 +409,11 @@ your preferences. If Sioyek cannot locate the passage, it keeps the page positio
 
 PDF recompiles preserve drawings and their undo history at their page positions.
 
+When a local LaTeX or Typst PDF reloads, thin bars in the margin mark rows that
+changed on pages visible before and after the reload. The bars disappear after
+four seconds. Text that moved during reflow can also be marked. Set
+`show_reload_changes 0` in `prefs_local.config` to disable the comparison.
+
 Regular PDF search highlights all visible matches (`should_highlight_unselected_search 1`
 in `prefs_user.config`), with a separate color for the active match. Library content
 previews also highlight every occurrence on the previewed page. `n` / Shift+N
@@ -465,6 +475,11 @@ proportion. Startup restores the saved tabs and split layout.
   Saving the same name updates it; the last name is prefilled.
 - **Cmd+Shift+P** (`open_workspace`): search saved workspaces and press Enter to
   restore one in the current window. Other windows stay as they are.
+
+As you move through the list, thumbnails show the saved pages in their split
+layout. The line above a pane marks keyboard focus and the tick beside each
+page shows its reading position. To keep the list alone, set
+`show_workspace_previews 0` in `prefs_local.config`.
 
 Workspaces save tab order, the selected PDF in each pane, each tab's zoom and
 position, split orientation and proportions, and keyboard focus. They can include the hidden scratch
@@ -537,6 +552,12 @@ Press **`sd`** in either pane to show two kinds of hints. Type the letters at
 the start of a line to jump to its source. Type the letters beside a LaTeX
 label on the right to copy its key. For example, `\label{fig:walk}` copies
 `fig:walk` for pasting into `\ref{…}`. **Escape** dismisses the hints.
+
+Select PDF text with the mouse or `v` and press **Shift+Y** to copy the
+corresponding LaTeX source. A selection inside a display equation copies the
+enclosing display, including its delimiters. SyncTeX often maps text to whole
+source lines, so a selection can include extra text. Select from one `.tex`
+file at a time. If the lookup fails, the clipboard stays unchanged.
 
 Sioyek reads the `.aux` file beside the PDF and uses `hyperref` destinations
 to place labels. It can also locate literal `\label{…}` commands using local
