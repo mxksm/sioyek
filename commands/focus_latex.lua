@@ -1,0 +1,40 @@
+-- Run with nvim -l. VimTeX keeps the same server list for inverse search.
+local cache = vim.env.XDG_CACHE_HOME
+if not cache or cache == "" then cache = vim.env.HOME .. "/.cache" end
+local registry = cache .. "/vimtex/nvim_servernames.log"
+local source = vim.uv.fs_realpath(arg[1])
+if not source or vim.fn.filereadable(registry) == 0 then os.exit(1) end
+
+-- Pass the source as RPC data. Only a live terminal editor displaying this
+-- exact file should claim it, including a window on another Neovim tab page.
+local focus = [[
+  local source = ...
+  local pane = vim.env.WEZTERM_PANE
+  if not pane or not pane:match("^%d+$") or #vim.api.nvim_list_uis() == 0 then return end
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.bo[buf].buftype == "" and vim.uv.fs_realpath(vim.api.nvim_buf_get_name(buf)) == source then
+      if win ~= vim.api.nvim_get_current_win() then vim.api.nvim_set_current_win(win) end
+      local token = vim.base64.encode(tostring(vim.uv.hrtime()))
+      local event = "\027]1337;SetUserVar=SIOYEK_SOURCE_JUMP=" .. token .. "\007"
+      if vim.api.nvim_ui_send then vim.api.nvim_ui_send(event) else vim.api.nvim_chan_send(2, event) end
+      return pane
+    end
+  end
+]]
+
+for _, server in ipairs(vim.fn.readfile(registry)) do
+  local stat = vim.uv.fs_stat(server)
+  if stat and stat.type == "socket" and stat.uid == vim.uv.getuid() then
+    local ok, channel = pcall(vim.fn.sockconnect, "pipe", server, { rpc = true })
+    if ok and channel > 0 then
+      local replied, pane = pcall(vim.rpcrequest, channel, "nvim_exec_lua", focus, { source })
+      pcall(vim.fn.chanclose, channel)
+      if replied and type(pane) == "string" and pane:match("^%d+$") then
+        io.stdout:write(pane, "\n")
+        return
+      end
+    end
+  end
+end
+os.exit(1)

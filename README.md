@@ -542,8 +542,10 @@ This works across pages and in either split pane. The command is `visual_select`
 
 ## Jump from a PDF to LaTeX source
 
-Press **`so`** (`open_latex_source`) to open the focused PDF's main `.tex` file
-in a new WezTerm tab. Neovim starts in the source directory and runs
+Press **`so`** (`open_latex_source`) to open the focused PDF's main `.tex` file.
+On macOS, if a VimTeX session in WezTerm already displays that file, Sioyek
+focuses its window, tab and pane at the existing cursor position.
+Otherwise a new WezTerm tab starts Neovim in the source directory and runs
 `:VimtexCompile!` to start continuous compilation. This also works when the
 editor is closed. Sioyek checks the compiler's `.fls` and SyncTeX files, then
 looks for a matching filename beside the PDF or one level above a build folder.
