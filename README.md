@@ -272,8 +272,10 @@ currently shown. These folders do not need to be added to the library.
 - Space F W: search text across every page of library PDFs.
 - Both library pickers start in **Fuzzy matching**. Tab switches to **Exact matching**
   and back, keeping your query, Vim mode, and search scope. Fuzzy matching accepts
-  words in any order and small typos; exact matching preserves the phrase and its
-  surrounding spaces. Press i to type.
+  words in any order. PDF contents search ranks phrases (including hyphenated
+  forms) first, then scattered terms, then matches with one typo in a word of
+  four or more characters. The preview opens on the best matching page.
+  Exact matching preserves the phrase and its surrounding spaces. Press i to type.
 - Space F F: search recent documents.
 - Space F D: browse and search the current PDF's directory.
 - Press each key in sequence. These replace the old Shift+O, Cmd+Shift+O,
