@@ -161,7 +161,9 @@ within that area, including when restoring the query after Esc. Plain **/**
 always starts a whole-document search.
 
 **`]s`** and **`[s`** jump to the next and previous section in the PDF outline,
-including subsections. **`]a`** and **`[a`** visit highlights, notes and bookmarks
+including subsections. Each jump fits and centers the destination page like
+`zz`. Headings on the same page still count separately, with the current
+heading shown in the status message. **`]a`** and **`[a`** visit highlights, notes and bookmarks
 in reading order. A count skips ahead or back by that many locations. For example,
 `3]s` moves forward three sections. The definition portal now uses `]d`.
 
@@ -541,6 +543,13 @@ It starts from existing selected text, text under the mouse, or the center of th
 This works across pages and in either split pane. The command is `visual_select`.
 
 ## Jump from a PDF to LaTeX source
+
+When a LaTeX build fails, a red badge shows the first reported source
+file, line and error message. Press **`se`** (`goto_latex_error`) to jump
+there in the editor using inverse search. The badge clears when the log
+is clean. This works even if the PDF hasn't changed. Keep the matching
+`.log` beside the PDF and compile with `-file-line-error` (VimTeX's
+latexmk default). Errors without a file and line cannot be shown.
 
 Press **`so`** (`open_latex_source`) to open the focused PDF's main `.tex` file.
 On macOS, if a VimTeX session in WezTerm already displays that file, Sioyek
