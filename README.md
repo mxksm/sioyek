@@ -169,6 +169,10 @@ heading shown in the status message. **`]a`** and **`[a`** visit highlights, not
 in reading order. A count skips ahead or back by that many locations. For example,
 `3]s` moves forward three sections. The definition portal now uses `]d`.
 
+Floating windows, tabs, hints, and badges have shadows off by default.
+Use `:toggle_shadows` to switch them on or off for the session. To start
+with shadows enabled, add `show_shadows 1` to `prefs_local.config`.
+
 The tabs use the same theme colors in a centered floating strip, with square
 edges and space around it. It fits the tab labels and scrolls horizontally when
 needed; `st` cycles its visibility mode.
