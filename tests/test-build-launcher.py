@@ -31,6 +31,8 @@ with tempfile.TemporaryDirectory(prefix='sioyek launcher ') as temp:
     proxy.write_text('''#!/usr/bin/env python3
 import os, sys
 args=sys.argv[1:]
+if 'fetch' in args:
+    open(os.path.join(os.environ['SIOYEK_BUILD_CACHE'], 'fetched'), 'a').close()
 if 'clone' in args or 'fetch' in args:
     args=['-c', 'url.'+os.environ['TEST_REMOTE']+'.insteadOf=https://github.com/mxksm/sioyek-app.git']+args
 os.execv(os.environ['TEST_REAL_GIT'], [os.environ['TEST_REAL_GIT']]+args)
@@ -46,6 +48,13 @@ os.execv(os.environ['TEST_REAL_GIT'], [os.environ['TEST_REAL_GIT']]+args)
     assert (fresh/'build-ran').read_text()=='built\n'
     run(fresh)
     assert (fresh/'build-ran').read_text()=='built\nbuilt\n'
+    assert not (fresh/'fetched').exists()
+    git('-C', str(remote), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '--allow-empty', '-m', 'next')
+    revision = git('-C', str(remote), 'rev-parse', 'HEAD')
+    (config/'sioyek-app-revision').write_text(revision+'\n')
+    run(fresh)
+    assert (fresh/'fetched').exists()
+    assert git('-C', str(fresh/'source'), 'rev-parse', 'HEAD') == revision
     old = root / 'old'
     old.mkdir()
     git('clone','--no-checkout',str(remote),str(old/'source'))

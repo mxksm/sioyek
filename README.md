@@ -115,8 +115,10 @@ bash build-sioyek.sh
 
 The launcher downloads and builds the exact source commit listed in
 `sioyek-app-revision`. A separate source checkout or GitHub token is not required.
-Source and Qt are cached under `~/Library/Caches/sioyek-build` for subsequent
-builds. The build does not modify the user configuration.
+The launcher caches source, object files, and Qt under
+`~/Library/Caches/sioyek-build`. Local builds skip release archives and reuse the
+signed Qt runtime when the SDK and linked libraries match. The first build
+after an SDK change takes longer. The build preserves your user configuration.
 
 Quit Sioyek and reopen the installed app afterward. The build prints its path:
 `/Applications/sioyek.app`, or `~/Applications/sioyek.app` if `/Applications`

@@ -33,7 +33,9 @@ if ! git -C "$SOURCE_DIR" diff --quiet --ignore-submodules=all ||
     echo "Local source changes exist at $SOURCE_DIR. Commit or save them before updating." >&2
     exit 1
 fi
-git -C "$SOURCE_DIR" fetch origin "$SOURCE_REVISION"
+if ! git -C "$SOURCE_DIR" cat-file -e "$SOURCE_REVISION^{commit}" 2>/dev/null; then
+    git -C "$SOURCE_DIR" fetch origin "$SOURCE_REVISION"
+fi
 git -C "$SOURCE_DIR" checkout --detach "$SOURCE_REVISION"
 echo "Building sioyek-app at $SOURCE_REVISION"
 export SIOYEK_BUILD_CACHE="$CACHE_DIR"
