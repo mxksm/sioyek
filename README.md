@@ -140,6 +140,7 @@ Existing delete/edit actions remain available; Cmd+Delete removes the selected
 entry even while the search field contains a query.
 
 `sb` controls the compact **status badge** in each PDF pane (bottom-right by default).
+In split view, `sb` changes both panes together. In automatic mode, each pane reveals and fades its badge independently.
 In `:`, choose **Choose status badge corner** (`select_status_badge_position`),
 then pick a corner and press Enter. The choice is saved in `prefs_local.config`
 and survives restarts; Escape cancels without changing it.
