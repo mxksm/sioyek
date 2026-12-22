@@ -497,8 +497,11 @@ its reading position.
 
 Workspaces save tab order, the selected PDF in each pane, each tab's zoom and
 position, split orientation and proportions, and keyboard focus. They can include the hidden scratch
-canvas, which remains shared across every workspace. Saved layouts are snapshots:
-save again when you want to update one.
+canvas, which remains shared across every workspace. Named workspaces automatically update
+reading positions, tab order, selected PDFs, and split layout (including swaps,
+divider size, orientation, and focus). Changes are checked every second and
+saved before switching workspaces. Use **Cmd+Shift+S** to add or remove PDFs
+from the saved tab list. Opening a temporary PDF leaves the saved selection intact.
 
 The floating picker uses the same Vim controls as document search: `i` to search,
 Escape to return to normal mode, `j`/`k` and `gg`/`G` to navigate, Enter to open.
