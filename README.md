@@ -572,6 +572,8 @@ Otherwise a new WezTerm tab starts Neovim in the source directory and runs
 `:VimtexCompile!` to start continuous compilation. This also works when the
 editor is closed. Sioyek checks the compiler's `.fls` and SyncTeX files, then
 looks for a matching filename beside the PDF or one level above a build folder.
+When you open a renamed PDF symlink, the tab keeps the link name. Source jumps,
+label and source copying, and build errors use the target PDF's project files.
 
 On macOS, **Cmd+click** the PDF text to open the corresponding source location.
 Press **`sd`** in either pane to show two kinds of hints. Type the letters at
