@@ -21,6 +21,18 @@ class FocusLatex(unittest.TestCase):
         registry.parent.mkdir()
         registry.write_text(f"{root}/stale\n")
 
+        stub = root / "compiler.vim"
+        stub.write_text("""let b:running = 0
+let b:starts = 0
+let b:vimtex = {'compiler': {'is_running': {-> b:running}}}
+function! StartCompile(bang)
+  let b:starts += 1
+  let b:running = 1
+  let b:bang = a:bang
+endfunction
+command! -buffer -bang VimtexCompile call StartCompile(<bang>0)
+""")
+
         def query(server, expr):
             return subprocess.run(["nvim", "--server", server, "--remote-expr", expr],
                                   capture_output=True, text=True, timeout=3, env=env).stdout.strip()
@@ -35,7 +47,7 @@ class FocusLatex(unittest.TestCase):
             self.addCleanup(os.close, slave)
             proc = subprocess.Popen(
                 ["nvim", "-u", "NONE", "-i", "NONE", "-n", "--listen", server,
-                 "-c", "call cursor(2,1)", "-c", "tabnew", "--", source],
+                 "-c", "call cursor(2,1)", "-S", stub, "-c", "tabnew", "--", source],
                 stdin=slave, stdout=slave, stderr=slave, env=dict(env, WEZTERM_PANE=pane))
             self.addCleanup(proc.wait, 3)
             self.addCleanup(proc.kill)
@@ -67,7 +79,13 @@ class FocusLatex(unittest.TestCase):
             self.assertIn(b"SIOYEK_SOURCE_JUMP=", output)
             self.assertEqual(query(server, "expand('%:p')"), str(source))
             self.assertEqual(query(server, "line('.')"), "2")
+            self.assertEqual(query(server, "b:starts"), "1")
+            self.assertEqual(query(server, "b:bang"), "1")
             self.assertEqual(query(root / "101", "tabpagenr()"), "2")
+
+        query(server, "execute('let b:running = 0')")
+        self.assertEqual(lookup(source).returncode, 0)
+        self.assertEqual(query(server, "b:starts"), "2")
 
 
 if __name__ == "__main__":

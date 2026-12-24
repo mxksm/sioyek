@@ -567,7 +567,8 @@ latexmk default). Errors without a file and line cannot be shown.
 
 Press **`so`** (`open_latex_source`) to open the focused PDF's main `.tex` file.
 On macOS, if a VimTeX session in WezTerm already displays that file, Sioyek
-focuses its window, tab and pane at the existing cursor position.
+focuses its window, tab and pane at the existing cursor position and starts
+continuous compilation if it is stopped.
 Otherwise a new WezTerm tab starts Neovim in the source directory and runs
 `:VimtexCompile!` to start continuous compilation. This also works when the
 editor is closed. Sioyek checks the compiler's `.fls` and SyncTeX files, then

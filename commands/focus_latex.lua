@@ -18,6 +18,15 @@ local focus = [[
       local token = vim.base64.encode(tostring(vim.uv.hrtime()))
       local event = "\027]1337;SetUserVar=SIOYEK_SOURCE_JUMP=" .. token .. "\007"
       if vim.api.nvim_ui_send then vim.api.nvim_ui_send(event) else vim.api.nvim_chan_send(2, event) end
+      -- VimtexCompile toggles a running compiler. Keep the pane even if startup fails.
+      if vim.fn.exists(":VimtexCompile") == 2 then
+        local ok, err = pcall(function()
+          if vim.fn.eval("exists('b:vimtex.compiler') && !b:vimtex.compiler.is_running()") == 1 then
+            vim.cmd("VimtexCompile!")
+          end
+        end)
+        if not ok then vim.notify(tostring(err), vim.log.levels.ERROR) end
+      end
       return pane
     end
   end
