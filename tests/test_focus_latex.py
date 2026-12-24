@@ -24,13 +24,15 @@ class FocusLatex(unittest.TestCase):
         stub = root / "compiler.vim"
         stub.write_text("""let b:running = 0
 let b:starts = 0
-let b:vimtex = {'compiler': {'is_running': {-> b:running}}}
-function! StartCompile(bang)
+let b:map = ''
+let b:vimtex = {'compiler': {'name': 'latexmk', 'is_running': {-> b:running}, 'get_file': {ext -> b:map == ext ? 'main.' . ext : ''}}}
+function! StartCompile(bang, opts)
+  let b:opts = a:opts
   let b:starts += 1
   let b:running = 1
   let b:bang = a:bang
 endfunction
-command! -buffer -bang VimtexCompile call StartCompile(<bang>0)
+command! -buffer -bang -nargs=* VimtexCompile call StartCompile(<bang>0, <q-args>)
 """)
 
         def query(server, expr):
@@ -81,11 +83,14 @@ command! -buffer -bang VimtexCompile call StartCompile(<bang>0)
             self.assertEqual(query(server, "line('.')"), "2")
             self.assertEqual(query(server, "b:starts"), "1")
             self.assertEqual(query(server, "b:bang"), "1")
+            self.assertEqual(query(server, "b:opts"), "-g -synctex=1")
             self.assertEqual(query(root / "101", "tabpagenr()"), "2")
 
-        query(server, "execute('let b:running = 0')")
-        self.assertEqual(lookup(source).returncode, 0)
-        self.assertEqual(query(server, "b:starts"), "2")
+        for starts, ext in enumerate(("synctex", "synctex.gz"), 2):
+            query(server, f"""execute("let b:running = 0 | let b:map = '{ext}'")""")
+            self.assertEqual(lookup(source).returncode, 0)
+            self.assertEqual(query(server, "b:starts"), str(starts))
+            self.assertEqual(query(server, "empty(b:opts)"), "1")
 
 
 if __name__ == "__main__":

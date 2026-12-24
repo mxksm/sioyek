@@ -22,7 +22,13 @@ local focus = [[
       if vim.fn.exists(":VimtexCompile") == 2 then
         local ok, err = pcall(function()
           if vim.fn.eval("exists('b:vimtex.compiler') && !b:vimtex.compiler.is_running()") == 1 then
-            vim.cmd("VimtexCompile!")
+            -- latexmk can consider a PDF current even when its SyncTeX file is gone.
+            local missing_map = vim.fn.eval(
+              "get(b:vimtex.compiler, 'name', '') ==# 'latexmk'"
+              .. " && empty(b:vimtex.compiler.get_file('synctex.gz'))"
+              .. " && empty(b:vimtex.compiler.get_file('synctex'))"
+            ) == 1
+            vim.cmd(missing_map and "VimtexCompile! -g -synctex=1" or "VimtexCompile!")
           end
         end)
         if not ok then vim.notify(tostring(err), vim.log.levels.ERROR) end
