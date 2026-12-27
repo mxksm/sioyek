@@ -220,7 +220,7 @@ status_bar_show_chapter 1
 ## Annotation shortcuts
 
 - `c`: toggle the pen; the filled cursor shows its color.
-- In pen mode, hold Cmd and move one finger around the trackpad to preview 16 ink colors. Release Cmd to select. Move back to the center or press Esc to cancel.
+- In pen mode, hold Cmd for 250 ms to show the wheel. Move one finger around the trackpad to preview red, orange, yellow, green, cyan, blue, violet, or magenta. Release Cmd to select. Move back to the center or press Esc to cancel.
 - Cmd+R / Cmd+G / Cmd+B: select red / green / blue ink. Option+C changes pen width.
 - Set `default_freehand_thickness 2.5` in `prefs_local.config` to override the shared pen width of 4. Values range from 0.1 to 100.
 - Hold the right mouse button while drawing to erase; release to return to the pen.
@@ -228,6 +228,8 @@ status_bar_show_chapter 1
 - Shift+P: rectangle eraser.
 - Option+V: lasso ink. Draw around strokes, drag inside the selection to move, or
   drag a corner to scale. Escape cancels an active drag or exits the lasso.
+  With strokes selected, use Cmd+R/G/B or hold Cmd for the color wheel to recolor
+  the group in one undoable edit. The pen keeps its previous color.
   In lasso mode, `y` copies and `d` cuts. Even after leaving the lasso,
   `p` pastes the last copied or cut drawing at the center of the pane;
   the pasted group stays selected for moving/scaling. Press `c` to return to the pen.
