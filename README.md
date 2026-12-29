@@ -531,6 +531,12 @@ Cmd+W on the canvas returns to the most recently active PDF tab, keeping the
 canvas and its drawings saved. If no PDF tabs remain, the canvas stays open.
 Use the document pickers to open real PDFs.
 
+Press Cmd+V to paste a clipboard image or a copied image file at the center of the pane.
+Drag to move it, drag a corner to resize, or press Escape to deselect. Option+V
+lets you select it again. Images are saved with the drawings, separately from
+the PDF, and scaled down to at most 2048 pixels on the longer side. Pen strokes
+appear above images. The `p` key still pastes from the drawing register.
+
 Use the usual page navigation (`d`/`l`, `gg`/`G`) to move around the canvas.
 Existing one-page canvases expand automatically, preserving page-one drawings and
 keeping the original PDF as `blank.pdf.before-expansion`.
