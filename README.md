@@ -535,7 +535,8 @@ images and view position. Back up the `canvas/local` folder with the global
 canvas. The association uses the resolved PDF path, so rebuilding at the same
 path keeps notes and moving or renaming the PDF gives it a new canvas.
 
-On macOS, middle-click toggles drawing. While drawing, mouse button 4 (Back)
+On macOS, middle-click toggles drawing. While reading, mouse button 5 goes up
+one page and button 4 goes down one page. While drawing, mouse button 4 (Back)
 switches between pen and lasso. Hold button 5 (Forward), move toward a color
 and release to apply it to the selection or pen.
 
