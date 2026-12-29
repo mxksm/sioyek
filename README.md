@@ -522,6 +522,23 @@ Layouts are stored in `workspaces.json` in Sioyek's application-data directory
 (on macOS, `~/Library/Application Support/sioyek/`). This file contains paths and
 view settings, not copies of PDFs or drawings.
 
+### PDF canvases and mouse controls
+
+Press `Space c` on a PDF to open its canvas in the other pane. Switching tabs
+leaves that canvas in place. Press `Space c` again to show the new PDF's canvas,
+or to close the split if it already shows the matching pair. With two PDFs
+visible, the focused PDF stays open and its canvas takes the opposite pane.
+The workspace keeps its name and numbered tabs, and saves the split as usual.
+
+Each canvas uses the shared canvas's 100-page format with its own drawings,
+images and view position. Back up the `canvas/local` folder with the global
+canvas. The association uses the resolved PDF path, so rebuilding at the same
+path keeps notes and moving or renaming the PDF gives it a new canvas.
+
+On macOS, middle-click toggles drawing. While drawing, mouse button 4 (Back)
+switches between pen and lasso. Hold button 5 (Forward), move toward a color
+and release to apply it to the selection or pen.
+
 ### Blank canvas
 
 Cmd+T opens one persistent **100-page** blank PDF, shared across windows and panes. It has no
