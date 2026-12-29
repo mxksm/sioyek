@@ -543,7 +543,9 @@ and release to apply it to the selection or pen.
 ### Blank canvas
 
 Cmd+T opens one persistent **100-page** blank PDF, shared across windows and panes. It has no
-number or label in the tab bar and stays out of recents, the library and Ctrl+Tab.
+number or label in the tab bar and stays out of the recent documents picker and library.
+Both global and per-PDF canvases appear in Ctrl+Tab and work with `a` in each pane.
+They never take a numbered tab slot.
 Repeated Cmd+T reuses it. Closing the last PDF with Cmd+W returns to the canvas;
 Cmd+W on the canvas returns to the most recently active PDF tab, keeping the
 canvas and its drawings saved. If no PDF tabs remain, the canvas stays open.
